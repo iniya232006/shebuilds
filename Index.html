@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Expense Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💰 Personal Expense Calculator</h1>
+        <p class="subtitle">
+            Track your expenses and calculate your savings easily.
+        </p>
+
+        <div class="section">
+            <h2>Income Details</h2>
+
+            <label for="income">Enter Your Monthly Income</label>
+            <input type="number" id="income" placeholder="Enter income">
+        </div>
+
+
+        <div class="section">
+
+            <h2>Expense Details</h2>
+
+            <label for="expenseCount">Number of Expenses</label>
+
+            <input type="number" id="expenseCount"
+                placeholder="Enter number of expenses">
+
+            <button onclick="createExpenseFields()">
+                Add Expenses
+            </button>
+
+        </div>
+
+        <div id="expenseFields"></div>
+
+        <button id="calculateBtn"
+            onclick="calculateExpenses()"
+            style="display: none;">
+
+            Calculate Summary
+
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+Style.css
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f8f9fb;
+    border-radius: 10px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.expense {
+    background: #f8f9fb;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #2563eb;
+}
+
+.expense h3 {
+    margin-bottom: 15px;
+}
+
+#result {
+    margin-top: 30px;
+}
+
+.summary {
+    background: #eef6ff;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #2563eb;
+}
+
+.summary h2 {
+    text-align: center;
+}
+
+.summary p {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.expense-list {
+    margin-top: 20px;
+}
+
+.expense-list li {
+    list-style: none;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+    border-radius: 6px;
+}
+
+.status {
+    margin-top: 20px;
+    padding: 12px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px;
+    }
+
+    body {
+        padding: 20px 10px;
+    }
+
+}
